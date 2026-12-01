@@ -41,7 +41,7 @@ seg("s2",NOR,0.0,3.0,f"{T}/t2.png")
 # s3: photo with coffee (or placeholder)
 if PHOTO:
     run(["ffmpeg","-v","error","-y","-loop","1","-t","3.6","-i",PHOTO,"-loop","1","-t","3.6","-i",f"{T}/t3.png","-filter_complex",
-      "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,scale=w='1080*(1+0.04*t/3.6)':h='1920*(1+0.04*t/3.6)':eval=frame,crop=1080:1920,fps=30,setsar=1[p];[p][1:v]overlay,format=yuv420p[v]",
+      "[0:v]scale=-2:1920,crop=1080:1920:'min(iw-1080,iw*0.64-540)':0,scale=w='1080*(1+0.04*t/3.6)':h='1920*(1+0.04*t/3.6)':eval=frame,crop=1080:1920,fps=30,setsar=1[p];[p][1:v]overlay,format=yuv420p[v]",
       "-map","[v]","-c:v","libx264","-crf","18","-r","30",f"{T}/s3.mp4"])
 else:
     im=Image.new("RGB",(W,H),(40,36,32)); d=ImageDraw.Draw(im)
