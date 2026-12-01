@@ -36,6 +36,22 @@
   .txt b{display:block;font-weight:500;font-size:15.5px}
   .txt small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
   .arr{font-size:16px;opacity:.5;flex:none}
+  .wl{background:var(--ink);color:var(--bg);border-radius:14px;padding:26px 20px 22px;margin:0 0 14px;text-align:left}
+  .wl .k{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#CDB48A}
+  .wl h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:38px;line-height:1.05;margin:10px 0 8px}
+  .wl h2 i{font-weight:400}
+  .wl .sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:20px;line-height:1.3;color:#EDE6DA}
+  .wl .how{font-size:13.5px;line-height:1.55;color:#CFC6B8;margin:14px 0 18px}
+  .wl label{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#CFC6B8;margin:12px 0 6px}
+  .wl input[type=text],.wl input[type=email]{width:100%;font:400 16px Inter,sans-serif;color:var(--bg);background:#221F1C;border:1px solid #4A443D;border-radius:10px;padding:13px 14px;-webkit-appearance:none}
+  .wl input::placeholder{color:#8C857B}
+  .wl input:focus{outline:2px solid #CDB48A;outline-offset:1px}
+  .wl button{width:100%;margin-top:16px;font:500 15.5px Inter,sans-serif;color:var(--ink);background:var(--bg);border:0;border-radius:10px;padding:15px 18px;cursor:pointer;-webkit-appearance:none}
+  .wl button[disabled]{opacity:.6}
+  .wl .fine{font-size:12px;color:#A39C91;margin-top:12px;line-height:1.5}
+  .wl .hp{position:absolute;left:-9999px}
+  .wl .ok{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;line-height:1.3;margin-top:6px}
+  .wl .err{font-size:13px;color:#F0B9A8;margin-top:10px}
   footer{margin-top:34px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 </style>
 </head>
@@ -50,7 +66,30 @@
   <p class="tag" data-t="tag">Rīga</p>
   <p class="lead" data-t="lead">15+ gadi restorānu biznesā.<br>Pēc 40 izvēlējos sevi, nevis darbu.</p>
 
-  <a class="btn main" id="ig" href="https://www.instagram.com/deniize.l/" target="_blank" rel="noopener">
+  <section class="wl" id="mana-stunda" aria-labelledby="wl-h">
+    <p class="k" data-t="w0">Gaidīšanas saraksts</p>
+    <h2 id="wl-h">Mana <i>Stunda</i></h2>
+    <p class="sub" data-t="w1">21 diena kopienā, lai stunda sev kļūst par ieradumu.</p>
+    <div id="wl-body">
+      <p class="how" data-t="w2">15 minūtes pirmajā nedēļā, 30 otrajā, stunda trešajā. Katru dienu mana balss ziņa, viens uzdevums un vakara kopsavilkums. Slēgta grupa Telegramā, 12 vietas.</p>
+      <form name="mana-stunda" method="POST" action="/" data-netlify="true" netlify-honeypot="majas-lapa" id="wl-form">
+        <input type="hidden" name="form-name" value="mana-stunda">
+        <p class="hp"><label>Neaizpildi<input type="text" name="majas-lapa" tabindex="-1" autocomplete="off"></label></p>
+        <label for="wl-n" data-t="w3">Vārds</label>
+        <input id="wl-n" type="text" name="vards" required autocomplete="given-name">
+        <label for="wl-e" data-t="w4">E-pasts</label>
+        <input id="wl-e" type="email" name="epasts" required autocomplete="email" inputmode="email">
+        <label for="wl-t" data-t="w5">Telegram vai Instagram (nav obligāti)</label>
+        <input id="wl-t" type="text" name="niks" placeholder="@" autocomplete="off">
+        <button type="submit" data-t="w6">Gribu sarakstā</button>
+        <p class="err" id="wl-err" hidden data-t="w9">Neizdevās nosūtīt. Pamēģini vēlreiz vai uzraksti man Instagram.</p>
+        <p class="fine" data-t="w7">Bez maksas un bez saistībām. Rakstīšu tikai par Mana Stunda, un tu uzzināsi pirmā, kad atveru vietas.</p>
+      </form>
+    </div>
+    <p class="ok" id="wl-ok" hidden data-t="w8">Esi sarakstā. Uzrakstīšu tev pirmajai, kad atveru vietas.</p>
+  </section>
+
+  <a class="btn" id="ig" href="https://www.instagram.com/deniize.l/" target="_blank" rel="noopener">
     <span class="ico">📸</span><span class="txt"><b data-t="b0">Seko man Instagram</b><small>@deniize.l</small></span><span class="arr">→</span>
   </a>
   <a class="btn" id="tt" href="https://www.tiktok.com/@deniize.l" target="_blank" rel="noopener">
@@ -88,8 +127,8 @@
 </main>
 <script>
 const T={
- en:{tag:'Riga',b0:'Follow me on Instagram',b8:'Follow me on TikTok',lead:'15+ years in the restaurant business.<br>After 40 I chose myself, not work.',l1:'My closet · sale',b1:'My closet – sale on Yaga',s1:'Pieces waiting for a new owner',b2:'My closet on Vinted',s2:'Even more pieces',l2:'My restaurant · Cepiens',b3:'My restaurant – Cepiens',s3:'Meža iela 4A, Āgenskalns · menu',b4:'Order crostini for small celebrations',s4:'DM Cepiens on Instagram',b5:'See the crostini',s5:'What they look like',b6:'Cepiens Instagram',l3:'Telegram',b7:'My Telegram community',s7:'My day without filters'},
- ru:{tag:'Рига',b0:'Подпишись на мой Instagram',b8:'Подпишись на мой TikTok',lead:'15+ лет в ресторанном бизнесе.<br>После 40 выбрала себя, а не работу.',l1:'Мой шкаф · распродажа',b1:'Мой шкаф – распродажа на Yaga',s1:'Вещи, которые ждут новую хозяйку',b2:'Мой шкаф на Vinted',s2:'Ещё больше вещей',l2:'Мой ресторан · Cepiens',b3:'Мой ресторан – Cepiens',s3:'Meža iela 4A, Agenskalns · меню',b4:'Закажи кростини для маленьких праздников',s4:'Пиши Cepiens в Instagram DM',b5:'Посмотри кростини',s5:'Как они выглядят',b6:'Cepiens Instagram',l3:'Telegram',b7:'Моё сообщество в Telegram',s7:'Мой день без фильтров'}
+ en:{w0:'Waiting list',w1:'21 days in a community, until an hour for yourself becomes a habit.',w2:'15 minutes in week one, 30 in week two, a full hour in week three. Every day: my voice message, one task and an evening recap. A closed Telegram group, 12 places.',w3:'Name',w4:'Email',w5:'Telegram or Instagram (optional)',w6:'Add me to the list',w7:'Free, no commitment. I will only write about Mana Stunda, and you will be the first to know when places open.',w8:'You are on the list. I will write to you first when places open.',w9:'Could not send. Try again or message me on Instagram.',tag:'Riga',b0:'Follow me on Instagram',b8:'Follow me on TikTok',lead:'15+ years in the restaurant business.<br>After 40 I chose myself, not work.',l1:'My closet · sale',b1:'My closet – sale on Yaga',s1:'Pieces waiting for a new owner',b2:'My closet on Vinted',s2:'Even more pieces',l2:'My restaurant · Cepiens',b3:'My restaurant – Cepiens',s3:'Meža iela 4A, Āgenskalns · menu',b4:'Order crostini for small celebrations',s4:'DM Cepiens on Instagram',b5:'See the crostini',s5:'What they look like',b6:'Cepiens Instagram',l3:'Telegram',b7:'My Telegram community',s7:'My day without filters'},
+ ru:{w0:'Лист ожидания',w1:'21 день в сообществе, чтобы час для себя стал привычкой.',w2:'15 минут в первую неделю, 30 во вторую, час в третью. Каждый день: моё голосовое, одно задание и вечерний итог. Закрытая группа в Telegram, 12 мест.',w3:'Имя',w4:'E-mail',w5:'Telegram или Instagram (необязательно)',w6:'Хочу в список',w7:'Бесплатно и без обязательств. Пишу только о Mana Stunda, и ты первой узнаешь, когда открою места.',w8:'Ты в списке. Напишу тебе первой, когда открою места.',w9:'Не получилось отправить. Попробуй ещё раз или напиши мне в Instagram.',tag:'Рига',b0:'Подпишись на мой Instagram',b8:'Подпишись на мой TikTok',lead:'15+ лет в ресторанном бизнесе.<br>После 40 выбрала себя, а не работу.',l1:'Мой шкаф · распродажа',b1:'Мой шкаф – распродажа на Yaga',s1:'Вещи, которые ждут новую хозяйку',b2:'Мой шкаф на Vinted',s2:'Ещё больше вещей',l2:'Мой ресторан · Cepiens',b3:'Мой ресторан – Cepiens',s3:'Meža iela 4A, Agenskalns · меню',b4:'Закажи кростини для маленьких праздников',s4:'Пиши Cepiens в Instagram DM',b5:'Посмотри кростини',s5:'Как они выглядят',b6:'Cepiens Instagram',l3:'Telegram',b7:'Моё сообщество в Telegram',s7:'Мой день без фильтров'}
 };
 const els=[...document.querySelectorAll('[data-t]')];
 els.forEach(e=>e.dataset.lv=e.innerHTML);
@@ -99,8 +138,19 @@ function setL(l){
   document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
 }
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
-// Atverot no Instagram, galvenā kļūst Yaga, bet IG poga paliek redzama
-if(/Instagram/i.test(navigator.userAgent)){document.getElementById('ig').classList.remove('main');document.getElementById('yaga').classList.add('main');}
+// Gaidīšanas saraksts: nosūta formu bez lapas pārlādes
+const wf=document.getElementById('wl-form');
+wf.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const btn=wf.querySelector('button'),err=document.getElementById('wl-err');
+  btn.disabled=true;err.hidden=true;
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(wf)).toString()});
+    if(!r.ok)throw new Error(r.status);
+    document.getElementById('wl-body').hidden=true;
+    document.getElementById('wl-ok').hidden=false;
+  }catch(e){err.hidden=false;btn.disabled=false;}
+});
 </script>
 </body>
 </html>
