@@ -118,7 +118,8 @@ a[href^="tel:"]{white-space:nowrap}
 .proof-card blockquote{font-family:var(--serif);font-size:1.12rem;line-height:1.45;margin-bottom:.9rem}
 .proof-card figcaption{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink60)}
 .proof-card figcaption::before{content:"★★★★★  ";color:var(--gold);letter-spacing:.05em}
-.proof-more{margin-top:1.3rem;font-size:.8rem}
+.proof-stat{margin-top:1.5rem;font-size:.85rem;color:var(--ink60)}.proof-stat b{color:var(--ink);font-weight:500}
+.proof-more{margin-top:.6rem;font-size:.8rem}
 .proof-more a{color:var(--red);border-bottom:1px solid currentColor}
 @media(max-width:900px){.hero-right{display:none}.hero{min-height:auto}.hero-left{padding:3rem 1.3rem 2.5rem}}
 @media(max-width:900px){.proof{padding:2.5rem 1.3rem}.proof-grid{grid-template-columns:1fr}}
@@ -536,23 +537,24 @@ footer{background:var(--ink);padding:2.5rem 3rem;display:flex;justify-content:sp
 <!-- ===== VIESU BALSIS UZREIZ AIZ PIRMĀ EKRĀNA (īsi citāti no Google atsauksmēm zemāk) ===== -->
 <section class="proof">
   <div class="proof-head">
-    <p class="sec-eyebrow" data-en="Google reviews" data-ru="Отзывы в Google">Google atsauksmes</p>
+    <p class="sec-eyebrow" data-en="Latest Google reviews" data-ru="Последние отзывы в Google">Jaunākās Google atsauksmes</p>
     <h2 class="sec-title" data-html data-en="Where the <em>neighbours</em> come back" data-ru="Сюда возвращаются <em>соседи</em>">Šeit atgriežas <em>kaimiņi</em></h2>
   </div>
   <div class="proof-grid">
     <figure class="proof-card">
-      <blockquote data-en="&quot;Very good ramen for very reasonable prices. … One of the dogs sat down next to me while I ate.&quot;" data-ru="«Очень хороший рамен по очень разумной цене. … Одна собака села рядом, пока я ел.»">"Ļoti labs ramens par ļoti saprātīgu cenu. … Viens suns apsēdās man blakus, kamēr ēdu."</blockquote>
-      <figcaption>Alexander Troestrup</figcaption>
+      <blockquote data-en="&quot;Wonderful place! Wonderful food! I ordered the Tom Yum soup — divine! And a big portion.&quot;" data-ru="«Чудесное место! Чудесная еда! Заказала том ям — божественно! И порция большая.»">"Brīnišķīga vieta! Brīnišķīgs ēdiens! Pasūtīju tom yam zupiņu! Dievīga! Un porcija liela."</blockquote>
+      <figcaption>Solvita G.</figcaption>
     </figure>
     <figure class="proof-card">
-      <blockquote data-en="&quot;Many locals keep coming back – they know both the animals and each other.&quot;" data-ru="«Многие местные возвращаются снова — они знают и животных, и друг друга.»">"Daudzi vietējie te atgriežas, viņi pazīst gan dzīvniekus, gan cits citu."</blockquote>
-      <figcaption>Simona Alksne</figcaption>
+      <blockquote data-en="&quot;Ramen soup was amazing. Will come back just for that.&quot;" data-ru="«Рамен был потрясающим. Вернусь только ради него.»">"Ramen zupa bija lieliska. Atnākšu vēlreiz tikai tās dēļ."</blockquote>
+      <figcaption>Emīls Ašmanis</figcaption>
     </figure>
     <figure class="proof-card">
-      <blockquote data-en="&quot;What a taste — the taste of home. Highly recommend. And a big portion.&quot;" data-ru="«Какой вкус — домашний. Очень рекомендую. И большая порция.»">"Kas par garšu — mājas garša. Ļoti iesaku. Un liela porcija."</blockquote>
-      <figcaption>Juris Zvikovs</figcaption>
+      <blockquote data-en="&quot;A place with personality and its own story. The owners are present. Quality is the key word for everything.&quot;" data-ru="«Место с характером и своей историей. Хозяева всегда рядом. Качество — ключевое слово во всём.»">"Vieta ar personību, savu stāstu. Saimnieki klātesoši. Kvalitāte, atslēgas vārds visam."</blockquote>
+      <figcaption>Katrina Morozova</figcaption>
     </figure>
   </div>
+  <p class="proof-stat" data-html data-en="The last 20 Google reviews: <b>19 × ★★★★★</b> and 1 × ★★★★ (December 2026)" data-ru="Последние 20 отзывов в Google: <b>19 × ★★★★★</b> и 1 × ★★★★ (декабрь 2026)">Pēdējās 20 Google atsauksmes: <b>19 × ★★★★★</b> un 1 × ★★★★ (2026. gada decembris)</p>
   <p class="proof-more"><a href="#atsauksmes" data-en="All reviews →" data-ru="Все отзывы →">Visas atsauksmes →</a></p>
 </section>
 
@@ -764,40 +766,40 @@ footer{background:var(--ink);padding:2.5rem 3rem;display:flex;justify-content:sp
   <p class="rev-src"><span data-en="Reviews from our" data-ru="Отзывы из нашей">Atsauksmes no mūsu</span> <a href="https://app.tableo.com/restaurants/reviews/cepiens-latvia" target="_blank" rel="noopener" data-en="Tableo booking system" data-ru="системы бронирования Tableo">Tableo rezervāciju sistēmas</a></p>
 
   <!-- ===== GOOGLE 5★ ATSAUKSMES =====
-       Rādām TIKAI 5 zvaigžņu atsauksmes. Jaunu pievieno kā <div class="g-card"> bloku zemāk.
+       Jaunākās atsauksmes (atjaunots 21.12.2026). Jaunu pievieno kā <div class="g-card"> bloku zemāk.
        Avots: https://www.google.com/maps/place/Cepiens -->
   <div class="g-block">
-    <p class="g-head"><span class="g-logo"><b style="color:#4285F4">G</b><b style="color:#EA4335">o</b><b style="color:#FBBC05">o</b><b style="color:#4285F4">g</b><b style="color:#34A853">l</b><b style="color:#EA4335">e</b></span> <span data-en="5-star reviews" data-ru="Отзывы на 5 звёзд">5 zvaigžņu atsauksmes</span></p>
+    <p class="g-head"><span class="g-logo"><b style="color:#4285F4">G</b><b style="color:#EA4335">o</b><b style="color:#FBBC05">o</b><b style="color:#4285F4">g</b><b style="color:#34A853">l</b><b style="color:#EA4335">e</b></span> <span data-en="Latest reviews" data-ru="Последние отзывы">Jaunākās atsauksmes</span></p>
     <div class="g-grid">
       <div class="g-card">
-        <div class="g-top"><span class="g-av" style="background:#A0522D">A</span><span><span class="g-name">Agnese Isakoviča</span><span class="g-meta" data-en="Google review" data-ru="Отзыв в Google">Google atsauksme</span></span></div>
-        <div class="g-stars">★★★★★ <span class="g-when" data-en="September 2026" data-ru="Сентябрь 2026">2026. gada septembris</span></div>
-        <p class="g-text" data-en="&quot;Very warm and cosy atmosphere. The bibimbap was filling and just spicy enough to warm up on a rainy day. They describe every dish so deliciously and clearly that we knew right away what we wanted.&quot;" data-ru="«Очень тёплая и уютная атмосфера. Пибимпап сытный и в меру острый — как раз согреться в дождливую погоду. О каждом блюде рассказывают так вкусно и понятно, что мы сразу знали, что заказать.»">"Ļoti silta un mājīga atmosfēra. Bibimbaps sātīgs un tieši ideāli ass lietainam laikam, lai sasildītos. Par katru ēdienu izstāsta tik garšīgi un skaidri, ka jau uzreiz zinājām, ko vēlamies pasūtīt."</p>
+        <div class="g-top"><span class="g-av" style="background:#4285F4">D</span><span><span class="g-name">Dustin Weich</span><span class="g-meta" data-en="Google review" data-ru="Отзыв в Google">Google atsauksme</span></span></div>
+        <div class="g-stars">★★★★★ <span class="g-when" data-en="December 2026" data-ru="Декабрь 2026">2026. gada decembris</span></div>
+        <p class="g-text" data-en="&quot;Fantastic food! We would recommend the Ribeye steak, the duck breast and the wok with chicken! But everything was delicious and fair priced.&quot;" data-ru="«Фантастическая еда! Рекомендуем рибай, утиную грудку и вок с курицей! Но всё было вкусно и по честной цене.»">"Fantastisks ēdiens! Iesakām ribeye steiku, pīles krūtiņu un wok ar vistu! Bet viss bija garšīgs un par godīgu cenu."</p>
       </div>
       <div class="g-card">
-        <div class="g-top"><span class="g-av" style="background:#4285F4">A</span><span><span class="g-name">Alexander Troestrup</span><span class="g-meta" data-en="Google review" data-ru="Отзыв в Google">Google atsauksme</span></span></div>
-        <div class="g-stars">★★★★★ <span class="g-when" data-en="September 2026" data-ru="Сентябрь 2026">2026. gada septembris</span></div>
-        <p class="g-text" data-en="&quot;Very good ramen for very reasonable prices. There are cats and dogs who calmly approach you and let you pet them. One of the dogs sat down next to me while I ate — it felt like I had a guard dog companion by my side. A very unique experience.&quot;" data-ru="«Очень хороший рамен по очень разумной цене. Здесь кошки и собаки, которые спокойно подходят и дают себя погладить. Одна собака села рядом, пока я ел, — будто у меня появился свой сторожевой пёс. Очень необычный опыт.»">"Ļoti labs ramens par ļoti saprātīgu cenu. Te ir kaķi un suņi, kas mierīgi pienāk un ļauj sevi paglaudīt. Viens suns apsēdās man blakus, kamēr ēdu, un likās, ka man ir savs sargsuns. Ļoti unikāla pieredze."</p>
+        <div class="g-top"><span class="g-av" style="background:#A0522D">L</span><span><span class="g-name">Līva Vītola</span><span class="g-meta" data-en="Google review" data-ru="Отзыв в Google">Google atsauksme</span></span></div>
+        <div class="g-stars">★★★★★ <span class="g-when" data-en="December 2026" data-ru="Декабрь 2026">2026. gada decembris</span></div>
+        <p class="g-text" data-en="&quot;Very warm-hearted, wonderful owners. A great atmosphere.&quot;" data-ru="«Очень душевные, замечательные хозяева. Отличная атмосфера.»">"Ļoti sirsnīgi, brīnišķīgi saimnieki. Lieliska atmosfēra."</p>
       </div>
       <div class="g-card">
-        <div class="g-top"><span class="g-av" style="background:#C13B2A">V</span><span><span class="g-name">Vi Home</span><span class="g-meta" data-en="Google review" data-ru="Отзыв в Google">Google atsauksme</span></span></div>
-        <div class="g-stars">★★★★★ <span class="g-when" data-en="September 2026" data-ru="Сентябрь 2026">2026. gada septembris</span></div>
-        <p class="g-text" data-en="&quot;A very pleasant, warm atmosphere. We had the pork steak and a soup with prawns, mushrooms, chicken and a pleasant heat — and special mention for the buns with salted butter. Everything was simply wonderful; the owner is an amazing, kind woman!&quot;" data-ru="«Очень приятная тёплая атмосфера. Кушали свиной стейк и суп с креветками, грибами, курицей и приятной остротой, отдельное внимание булочкам с солёным маслом. Всё было просто прекрасно, хозяйка удивительная, добрая женщина!»">"Ļoti patīkama, silta atmosfēra. Ēdām cūkgaļas steiku un zupu ar garnelēm, sēnēm, vistu un patīkamu asumu, un īpaši — maizītes ar sālīto sviestu. Viss bija vienkārši brīnišķīgi, saimniece ir apbrīnojama, laba sieviete!"</p>
+        <div class="g-top"><span class="g-av" style="background:#0F9D58">M</span><span><span class="g-name">Mareks Dombrovskis</span><span class="g-meta" data-en="Google review" data-ru="Отзыв в Google">Google atsauksme</span></span></div>
+        <div class="g-stars">★★★★★ <span class="g-when" data-en="December 2026" data-ru="Декабрь 2026">2026. gada decembris</span></div>
+        <p class="g-text" data-en="&quot;Great bread, chicken skewers… I almost ate my fingers 👍, duck confit… I want more…&quot;" data-ru="«Отличный хлеб, куриные шашлычки… чуть пальцы не съел 👍, утиное конфи… хочу ещё…»">"Lieliska maizīte, vistas iesmiņi… gandrīz apēdu pirkstus 👍, pīles konfi… gribu vēl…"</p>
       </div>
       <div class="g-card">
-        <div class="g-top"><span class="g-av" style="background:#0F9D58">J</span><span><span class="g-name">Juris Zvikovs</span><span class="g-meta" data-en="Google review" data-ru="Отзыв в Google">Google atsauksme</span></span></div>
-        <div class="g-stars">★★★★★ <span class="g-when" data-en="July 2026" data-ru="Июль 2026">2026. gada jūlijs</span></div>
-        <p class="g-text" data-en="&quot;I had potato pancakes with salmon. Oh my… Yum, yum. A dish you see everywhere, but what a taste — the taste of home. Highly recommend. And a big portion. Well done, Cepiens!&quot;" data-ru="«Взял картофельные блины с лососем. Ох… Ням-ням. Вроде обычное блюдо, но какой вкус — домашний. Очень рекомендую. И большая порция. Молодцы, Cepiens!»">"Ņēmu kartupeļu pankūkas ar lasi. Ak, vai… Ņamma, ņamma. It kā ejošs ēdiens, bet kas par garšu — mājas garša. Ļoti iesaku. Un liela porcija. Labi darīts, Cepien!"</p>
+        <div class="g-top"><span class="g-av" style="background:#8E63CE">V</span><span><span class="g-name">Virpi</span><span class="g-meta" data-en="Google review" data-ru="Отзыв в Google">Google atsauksme</span></span></div>
+        <div class="g-stars">★★★★★ <span class="g-when" data-en="December 2026" data-ru="Декабрь 2026">2026. gada decembris</span></div>
+        <p class="g-text" data-en="&quot;A lovely, small and cosy place. The service is excellent and the waiter helped us choose. We ordered 3 dishes and all were excellent. The best food experience of this trip to Riga 🤩&quot;" data-ru="«Милое, маленькое и уютное место. Обслуживание отличное, официант помог нам выбрать блюда. Мы заказали 3 блюда, и все были превосходны. Лучший гастрономический опыт за эту поездку в Ригу 🤩»">"Vieta ir jauka, maza un mājīga. Apkalpošana ir lieliska, un viesmīlis palīdzēja mums izvēlēties ēdienus. Mēs pasūtījām 3 ēdienus, un visi bija izcili. Labākā ēdiena pieredze šajā ceļojumā uz Rīgu 🤩"</p>
       </div>
       <div class="g-card">
-        <div class="g-top"><span class="g-av" style="background:#8E63CE">J</span><span><span class="g-name">Josh Aaker</span><span class="g-meta" data-en="Google review" data-ru="Отзыв в Google">Google atsauksme</span></span></div>
-        <div class="g-stars">★★★★★ <span class="g-when" data-en="July 2026" data-ru="Июль 2026">2026. gada jūlijs</span></div>
-        <p class="g-text" data-en="&quot;If you don’t get the buffet, get the burger, seriously. The onions were like candy, the cheese was rich but not heavy and the mustard was a perfect tang. A 12 outta 10 burger.&quot;" data-ru="«Если не берёте обед дня — берите бургер, серьёзно. Лук как конфеты, сыр насыщенный, но не тяжёлый, горчица с идеальной остринкой. Бургер на 12 из 10.»">"Ja neņem dienas pusdienas, ņem burgeru, nopietni. Sīpoli bija kā konfektes, siers bagātīgs, bet ne smags, un sinepes ar perfektu asumu. Burgers uz 12 no 10."</p>
+        <div class="g-top"><span class="g-av" style="background:#C13B2A">L</span><span><span class="g-name">Liene Vikmane</span><span class="g-meta" data-en="Google review" data-ru="Отзыв в Google">Google atsauksme</span></span></div>
+        <div class="g-stars">★★★★★ <span class="g-when" data-en="December 2026" data-ru="Декабрь 2026">2026. gada decembris</span></div>
+        <p class="g-text" data-en="&quot;A lovely, cosy place! The food was very tasty, and the best chocolate fondant ❤️ I will definitely come again, thank you 🫶&quot;" data-ru="«Милое и уютное место! Еда очень вкусная и лучший шоколадный фондан ❤️ Обязательно приду ещё, спасибо 🫶»">"Jauka un mājīga vieta! Ēdiens bija ļoti garšīgs un labākais šokolādes fondants ❤️ Noteikti nākšu vēl, paldies 🫶"</p>
       </div>
       <div class="g-card">
-        <div class="g-top"><span class="g-av" style="background:#9A7B3C">S</span><span><span class="g-name">Simona Alksne</span><span class="g-meta" data-en="Google review" data-ru="Отзыв в Google">Google atsauksme</span></span></div>
-        <div class="g-stars">★★★★★ <span class="g-when" data-en="June 2026" data-ru="Июнь 2026">2026. gada jūnijs</span></div>
-        <p class="g-text" data-en="&quot;The bass fillet was excellent – perfectly cooked and definitely the highlight of the meal. The friendly pets create a warm and relaxed atmosphere. Many locals keep coming back – they know both the animals and each other, which gives the restaurant a real sense of community.&quot;" data-ru="«Филе окуня было превосходным — идеально приготовлено, главный хит ужина. Дружелюбные питомцы создают тёплую, расслабленную атмосферу. Многие местные возвращаются снова — они знают и животных, и друг друга, здесь настоящее чувство сообщества.»">"Asara fileja bija izcila — ideāli pagatavota, vakara spilgtākais ēdiens. Draudzīgie mājdzīvnieki rada siltu, atslābinātu gaisotni. Daudzi vietējie te atgriežas, viņi pazīst gan dzīvniekus, gan cits citu — te ir īsta kopienas sajūta."</p>
+        <div class="g-top"><span class="g-av" style="background:#9A7B3C">L</span><span><span class="g-name">Linda Sirsniņa</span><span class="g-meta" data-en="Google review" data-ru="Отзыв в Google">Google atsauksme</span></span></div>
+        <div class="g-stars">★★★★★ <span class="g-when" data-en="December 2026" data-ru="Декабрь 2026">2026. gada decembris</span></div>
+        <p class="g-text" data-en="&quot;The tiramisu and the duck breast — excellent!&quot;" data-ru="«Тирамису и утиная грудка — отлично!»">"Tiramisu un pīles krūtiņa lieliski!"</p>
       </div>
     </div>
     <p class="rev-src" style="margin-top:1.5rem"><span data-en="Read all reviews on" data-ru="Все отзывы в">Visas atsauksmes</span> <a href="https://www.google.com/maps/place/Cepiens/@56.9440724,24.0797164,17z/data=!4m6!3m5!1s0x46eed0218efa6c2d:0xf71078ea47e2c963!8m2!3d56.9440724!4d24.0797164!16s%2Fg%2F11c55j95bl" target="_blank" rel="noopener">Google Maps →</a></p>
