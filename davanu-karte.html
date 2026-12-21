@@ -159,7 +159,8 @@ footer .footer-logo span{font-style:italic;color:var(--red)}
       </div>
 
       <button type="submit" class="submit">Pasūtīt dāvanu karti</button>
-      <p class="small">Pēc pasūtījuma atsūtīsim maksājuma informāciju. Kad apmaksa saņemta, personalizēto karti nosūtīsim uz tavu e-pastu. Karte izmantojama vienā reizē līdz 13.02.2027; atlikums netiek atgriezts.</p>
+      <input type="hidden" name="apmaksa" value="">
+      <p class="small" id="payNote">Pēc pasūtījuma atsūtīsim maksājuma informāciju. Kad apmaksa saņemta, personalizēto karti nosūtīsim uz tavu e-pastu. Karte izmantojama vienā reizē līdz 13.02.2027; atlikums netiek atgriezts.</p>
     </form>
 
     <div class="ok" id="gcOk" role="status">
@@ -184,16 +185,27 @@ footer .footer-logo span{font-style:italic;color:var(--red)}
 </footer>
 
 <script>
+/* Stripe Payment Links (SIA Gardi Naktī). Ieliec saites — tad poga ved uz apmaksu uzreiz.
+   Tukšs = pasūtījums tikai caur formu, maksājuma info sūta Denize. */
+var STRIPE_LINKS = { '30': '', '50': '', '100': '' };
 (function(){
-  var f=document.getElementById('gcForm'),pS=document.getElementById('pSum'),pT=document.getElementById('pText'),t=document.getElementById('teksts');
+  var f=document.getElementById('gcForm'),pS=document.getElementById('pSum'),pT=document.getElementById('pText'),t=document.getElementById('teksts'),btn=f.querySelector('.submit'),note=document.getElementById('payNote');
+  var hasStripe=Object.keys(STRIPE_LINKS).some(function(k){return STRIPE_LINKS[k];});
+  if(hasStripe){btn.textContent='Pirkt un maksāt';note.textContent='Pēc pogas nospiešanas tevi novirzīs uz drošu Stripe apmaksu. Personalizēto karti nosūtīsim uz tavu e-pastu. Karte izmantojama vienā reizē līdz 13.02.2027; atlikums netiek atgriezts.';}
+  if(/[?&]paldies=1/.test(location.search)){f.style.display='none';var ok=document.getElementById('gcOk');ok.querySelector('p').textContent='Apmaksa saņemta. Personalizētā karte drīz būs tavā e-pastā.';ok.style.display='block';}
   f.addEventListener('change',function(e){if(e.target.name==='summa')pS.textContent='€'+e.target.value;});
   t.addEventListener('input',function(){pT.textContent=t.value.trim()||'tavs teksts';});
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(!f.reportValidity())return;
-    var data=new URLSearchParams(new FormData(f)).toString();
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data})
-      .then(function(r){if(!r.ok)throw 0;f.style.display='none';document.getElementById('gcOk').style.display='block';})
+    var fd=new FormData(f),sum=fd.get('summa'),link=STRIPE_LINKS[sum];
+    fd.set('apmaksa',link?'Stripe':'manuāli');
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()})
+      .then(function(r){
+        if(!r.ok)throw 0;
+        if(link){location.href=link+(link.indexOf('?')<0?'?':'&')+'prefilled_email='+encodeURIComponent(fd.get('epasts')||'');return;}
+        f.style.display='none';document.getElementById('gcOk').style.display='block';
+      })
       .catch(function(){alert('Neizdevās nosūtīt. Lūdzu, raksti mums Instagram @cepiens vai zvani +371 22 337 221.');});
   });
 })();
