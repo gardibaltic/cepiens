@@ -68,10 +68,15 @@ input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .submit{width:100%;min-height:54px;background:var(--ink);color:var(--paper);border:0;font:inherit;font-size:.78rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-top:.6rem}
 .submit:hover{background:var(--red)}
 .small{font-size:.8rem;color:var(--ink60);margin-top:1rem;line-height:1.7}
-.ok{display:none;border:1px solid var(--ink30);background:var(--paper2);padding:2rem}
+.ok{scroll-margin-top:90px;display:none;border:1px solid var(--ink30);background:var(--paper2);padding:2rem}
 .ok h2{font-family:var(--serif);font-weight:400;font-size:1.8rem;margin-bottom:.6rem}
 .ok p{font-weight:300;color:var(--ink60)}
 .hp{display:none}
+.bank{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.2rem;margin:1.4rem 0 .4rem;font-size:.95rem}
+.bank dt{font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink60);padding-top:.2rem}
+.bank dd{color:var(--ink);overflow-wrap:anywhere}
+.copy{font:inherit;font-size:.72rem;letter-spacing:.08em;border:1px solid var(--ink30);background:#fff;padding:.35rem .7rem;min-height:32px;margin-left:.4rem;cursor:pointer}
+.copy:hover{border-color:var(--ink)}
 
 .steps{background:var(--paper2);border-top:1px solid var(--ink30);border-bottom:1px solid var(--ink30)}
 .steps-in{max-width:1180px;margin:0 auto;padding:3.5rem 3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
@@ -158,14 +163,23 @@ footer .footer-logo span{font-style:italic;color:var(--red)}
         <input type="email" id="epasts" name="epasts" autocomplete="email" required>
       </div>
 
-      <button type="submit" class="submit">Pasūtīt dāvanu karti</button>
+      <button type="submit" class="submit">Pasūtīt un saņemt rekvizītus</button>
       <input type="hidden" name="apmaksa" value="">
-      <p class="small" id="payNote">Pēc pasūtījuma atsūtīsim maksājuma informāciju. Kad apmaksa saņemta, personalizēto karti nosūtīsim uz tavu e-pastu. Karte izmantojama vienā reizē līdz 13.02.2027; atlikums netiek atgriezts.</p>
+      <input type="hidden" name="kods" value="">
+      <p class="small" id="payNote">Pēc pasūtījuma uzreiz redzēsi rekvizītus pārskaitījumam (bez komisijas). Kad apmaksa saņemta, personalizēto karti nosūtīsim uz tavu e-pastu. Karte izmantojama vienā reizē līdz 13.02.2027; atlikums netiek atgriezts.</p>
     </form>
 
     <div class="ok" id="gcOk" role="status">
       <h2>Paldies!</h2>
-      <p>Pasūtījums saņemts. Drīz atsūtīsim maksājuma informāciju, un pēc apmaksas karte būs tavā e-pastā.</p>
+      <p>Pasūtījums saņemts. Lūdzu, pārskaiti summu uz šiem rekvizītiem — pēc apmaksas personalizētā karte būs tavā e-pastā.</p>
+      <dl class="bank" id="bankBox">
+        <dt>Saņēmējs</dt><dd>SIA GARDI</dd>
+        <dt>Reģ. Nr.</dt><dd>40203655579</dd>
+        <dt>Konts (IBAN)</dt><dd><span id="bIban">BE11 9053 6767 2948</span> <button type="button" class="copy" data-copy="BE11905367672948">Kopēt</button></dd>
+        <dt>Summa</dt><dd id="bSum">€50</dd>
+        <dt>Maksājuma mērķis</dt><dd><span id="bRef">Dāvanu karte</span> <button type="button" class="copy" id="bRefCopy" data-copy="">Kopēt</button></dd>
+      </dl>
+      <p class="small">Ieraksti maksājuma mērķi tieši tā — pēc tā atradīsim tavu pasūtījumu.</p>
     </div>
   </div>
 </main>
@@ -192,19 +206,30 @@ var STRIPE_LINKS = { '30': '', '50': '', '100': '' };
   var f=document.getElementById('gcForm'),pS=document.getElementById('pSum'),pT=document.getElementById('pText'),t=document.getElementById('teksts'),btn=f.querySelector('.submit'),note=document.getElementById('payNote');
   var hasStripe=Object.keys(STRIPE_LINKS).some(function(k){return STRIPE_LINKS[k];});
   if(hasStripe){btn.textContent='Pirkt un maksāt';note.textContent='Pēc pogas nospiešanas tevi novirzīs uz drošu Stripe apmaksu. Personalizēto karti nosūtīsim uz tavu e-pastu. Karte izmantojama vienā reizē līdz 13.02.2027; atlikums netiek atgriezts.';}
-  if(/[?&]paldies=1/.test(location.search)){f.style.display='none';var ok=document.getElementById('gcOk');ok.querySelector('p').textContent='Apmaksa saņemta. Personalizētā karte drīz būs tavā e-pastā.';ok.style.display='block';}
+  if(/[?&]paldies=1/.test(location.search)){f.style.display='none';var ok=document.getElementById('gcOk');ok.querySelector('p').textContent='Apmaksa saņemta. Personalizētā karte drīz būs tavā e-pastā.';document.getElementById('bankBox').style.display='none';ok.querySelector('.small').style.display='none';ok.style.display='block';}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.copy');if(!b)return;
+    var v=b.getAttribute('data-copy');
+    try{navigator.clipboard.writeText(v).then(function(){b.textContent='Nokopēts';setTimeout(function(){b.textContent='Kopēt';},1500);});}catch(_){}
+  });
   f.addEventListener('change',function(e){if(e.target.name==='summa')pS.textContent='€'+e.target.value;});
   t.addEventListener('input',function(){pT.textContent=t.value.trim()||'tavs teksts';});
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(!f.reportValidity())return;
     var fd=new FormData(f),sum=fd.get('summa'),link=STRIPE_LINKS[sum];
-    fd.set('apmaksa',link?'Stripe':'manuāli');
+    var kods='DK-'+String(Date.now()).slice(-5);
+    fd.set('apmaksa',link?'karte':'pārskaitījums');fd.set('kods',kods);
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()})
       .then(function(r){
         if(!r.ok)throw 0;
         if(link){location.href=link+(link.indexOf('?')<0?'?':'&')+'prefilled_email='+encodeURIComponent(fd.get('epasts')||'');return;}
+        var ref='Dāvanu karte '+kods;
+        document.getElementById('bSum').textContent='€'+sum;
+        document.getElementById('bRef').textContent=ref;
+        document.getElementById('bRefCopy').setAttribute('data-copy',ref);
         f.style.display='none';document.getElementById('gcOk').style.display='block';
+        document.getElementById('gcOk').scrollIntoView({block:'start'});
       })
       .catch(function(){alert('Neizdevās nosūtīt. Lūdzu, raksti mums Instagram @cepiens vai zvani +371 22 337 221.');});
   });
