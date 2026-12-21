@@ -185,8 +185,8 @@ footer .footer-logo span{font-style:italic;color:var(--red)}
       <p class="small">Ieraksti maksājuma mērķi tieši tā — pēc tā atradīsim tavu pasūtījumu.</p>
       <div id="cardBox">
         <p class="or">vai maksā ar karti</p>
-        <a class="submit" href="https://wise.com/pay/business/siagardi" target="_blank" rel="noopener">Maksāt ar karti vai Apple Pay</a>
-        <p class="small">Atvērsies SIA GARDI drošā maksājumu lapa Wise. Ievadi summu <strong id="cSum">€50</strong> un, ja ir lauks piezīmei, ieraksti <strong id="cRef">kodu</strong>.</p>
+        <a class="submit" id="cLink" href="https://wise.com/pay/business/siagardi" target="_blank" rel="noopener">Maksāt ar karti vai Apple Pay</a>
+        <p class="small">Atvērsies SIA GARDI drošā maksājumu lapa Wise. Summa <strong id="cSum">€50</strong> un pasūtījuma kods <strong id="cRef">DK</strong> jau būs ievadīti.</p>
       </div>
     </div>
   </div>
@@ -238,6 +238,7 @@ var STRIPE_LINKS = { '30': '', '50': '', '100': '' };
         document.getElementById('bRefCopy').setAttribute('data-copy',ref);
         document.getElementById('cSum').textContent='€'+sum;
         document.getElementById('cRef').textContent=kods;
+        document.getElementById('cLink').href='https://wise.com/pay/business/siagardi?currency=EUR&amount='+encodeURIComponent(sum)+'&description='+encodeURIComponent('DavanKarte '+kods);
         f.style.display='none';document.getElementById('gcOk').style.display='block';
         document.getElementById('gcOk').scrollIntoView({block:'start'});
       })
